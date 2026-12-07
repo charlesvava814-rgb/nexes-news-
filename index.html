@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="css/games-hub.css">
     <link rel="stylesheet" href="games/dog-runner/dog-runner.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
 
@@ -39,7 +40,7 @@
                     <h2>Discover</h2>
                     <p>Your window into the world.</p>
                 </div>
-                <div class="profile">C</div>
+                <button type="button" id="account-button" class="profile profile-button" aria-label="Sign in to NEXUS" title="Sign in">C</button>
             </header>
 
             <div class="search-box">
@@ -143,5 +144,40 @@
     <script src="js/modes.js"></script>
     <script src="js/social.js"></script>
     <script src="js/app.js"></script>
+
+    <!-- Optional NEXUS account sign-in. The publishable key is safe for browser use. -->
+    <div id="auth-modal" class="auth-modal" hidden role="dialog" aria-modal="true" aria-labelledby="auth-title">
+        <div class="auth-card">
+            <button type="button" id="auth-close" class="auth-close" aria-label="Close">×</button>
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle" class="auth-subtitle">Sign in to your NEXUS account.</p>
+            <div id="auth-form-area">
+                <form id="auth-form">
+                    <label class="auth-field">Email address
+                        <input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com">
+                    </label>
+                    <label class="auth-field">Password
+                        <input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters">
+                    </label>
+                    <button type="submit" id="auth-submit" class="auth-primary">Sign in</button>
+                </form>
+                <div class="auth-divider">OR</div>
+                <button type="button" id="auth-google" class="auth-google">Continue with Google</button>
+                <button type="button" id="auth-mode-toggle" class="auth-mode">New to NEXUS? Create an account</button>
+            </div>
+            <div id="auth-signed-in" hidden>
+                <p>You're signed in to NEXUS.</p>
+                <p id="auth-user-email" class="auth-user-email"></p>
+                <button type="button" id="auth-signout" class="auth-signout">Sign out</button>
+            </div>
+            <p id="auth-message" class="auth-message" role="status" aria-live="polite" hidden></p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/auth.js"></script>
+
+
 </body>
 </html>
