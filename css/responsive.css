@@ -106,6 +106,31 @@
         font-size: 20px;
     }
 
+    /* Feedback + Instagram sit beside the account button: keep a gap, let the subtitle wrap instead of touching them */
+    .topbar {
+        gap: 10px;
+    }
+
+    .topbar > div:first-child {
+        min-width: 0;
+    }
+
+    .topbar-actions {
+        flex-shrink: 0;
+        gap: 6px;
+    }
+
+    .feedback-link {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 11px;
+    }
+
+    .social-link {
+        width: 30px;
+        height: 30px;
+    }
+
     .welcome {
         padding: 25px;
     }
